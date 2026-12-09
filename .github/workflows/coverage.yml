@@ -1,0 +1,63 @@
+name: Coverage
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  coverage:
+    name: Coverage report
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 03_coverage
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: "1) До: лише тест трикутника"
+        run: |
+          coverage erase
+          coverage run -m pytest test_app.py -k triangle_angles -q
+          coverage report -m
+
+      - name: "2) Тест без assert"
+        run: |
+          coverage erase
+          coverage run -m pytest test_app.py -k no_assert -q
+          coverage report -m
+
+      - name: "3) Окремо unittest"
+        run: |
+          coverage erase
+          coverage run -m unittest discover -v
+          coverage report -m
+
+      - name: "4) Окремо pytest (після)"
+        run: |
+          coverage erase
+          coverage run -m pytest -q
+          coverage report -m
+
+      - name: "5) HTML та XML звіти"
+        run: |
+          coverage html
+          coverage xml
+
+      - name: "6) pytest-cov з порогом 90%"
+        run: pytest --cov=app --cov-branch --cov-report=term-missing --cov-fail-under=90 -v
+
+      - name: Upload HTML and XML reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-html-xml
+          path: |
+            03_coverage/htmlcov/
+            03_coverage/coverage.xml
