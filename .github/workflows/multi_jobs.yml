@@ -1,0 +1,53 @@
+name: Multiple jobs
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+    paths:
+      - ".github/workflows/multi_jobs.yml"
+
+jobs:
+  name_one:
+    name: Run first Job
+    runs-on: ubuntu-latest
+    steps:
+      - name: First
+        run: echo "First job на $(uname -s), Python $(python3 --version)"
+
+  name_two:
+    name: Run Second Job
+    runs-on: ubuntu-latest
+    steps:
+      - name: Second
+        run: echo "Second job, гілка ${{ github.ref_name }}, автор ${{ github.actor }}"
+
+  summary:
+    name: Summary Job
+    runs-on: ubuntu-latest
+    needs: [name_one, name_two]
+    steps:
+      - name: Summary
+        run: echo "Перше і друге завдання виконані успішно ✅"
+
+  manual_only:
+    name: Only on manual run
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Manual
+        run: echo "Цей job виконується лише при ручному запуску, при push він пропускається"
+
+  python_versions:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run lab.py
+        run: python ./08_github_actions/lab.py
