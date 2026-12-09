@@ -1,0 +1,79 @@
+name: Tests
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Python 3.12
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install flake8 pytest coverage
+        pip install -r 04_integration_testing/requirements.txt -r 03_coverage/requirements.txt
+
+    - name: Lint with flake8
+      run: |
+        flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+        flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
+
+    - name: Run Python
+      run: |
+        python ./08_github_actions/lab.py
+
+    - name: "07.1 unittest"
+      run: |
+        cd 01_general_and_unittest
+        python -m unittest -v
+
+    - name: "07.2 pytest"
+      run: |
+        cd 02_pytest
+        pytest -v
+
+    - name: "07.3 coverage tests"
+      run: |
+        cd 03_coverage
+        pytest -v
+
+    - name: "07.4 integration tests"
+      run: |
+        cd 04_integration_testing
+        pytest -v
+
+    - name: Generate coverage report
+      run: |
+        cd 04_integration_testing
+        coverage run -m pytest -q
+        coverage report -m
+        coverage xml
+
+    - name: Upload coverage artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: coverage-report
+        path: 04_integration_testing/coverage.xml
+
+    - name: Upload Coverage to Codecov
+      if: ${{ env.CODECOV_TOKEN != '' }}
+      uses: codecov/codecov-action@v4
+      with:
+        directory: 04_integration_testing/
+        token: ${{ secrets.CODECOV_TOKEN }}
