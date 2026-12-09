@@ -1,0 +1,33 @@
+test_ask_number (test.TestCheckNumber.test_ask_number) ... ok
+test_ask_number_invalid (test.TestCheckNumber.test_ask_number_invalid) ... ok
+test_bounds (test.TestCheckNumber.test_bounds) ... ok
+test_not_a_number (test.TestCheckNumber.test_not_a_number) ... ok
+test_out_of_range (test.TestCheckNumber.test_out_of_range) ... ok
+test_valid_number (test.TestCheckNumber.test_valid_number) ... ok
+test_digits (test.TestCountVowels.test_digits) ... ok
+test_empty_string (test.TestCountVowels.test_empty_string) ... ok
+test_english_word (test.TestCountVowels.test_english_word) ... ok
+test_no_vowels (test.TestCountVowels.test_no_vowels) ... ok
+test_ukrainian (test.TestCountVowels.test_ukrainian) ... ok
+test_uppercase (test.TestCountVowels.test_uppercase) ... ok
+
+[setUpClass] початок тестів Figure
+test_all_figures_subtest (test.TestFigure.test_all_figures_subtest) ... ok
+test_figure_length (test.TestFigure.test_figure_length) ... ok
+test_figure_lengths (test.TestFigure.test_figure_lengths) ... ok
+test_figure_type (test.TestFigure.test_figure_type) ... ok
+test_negative_length (test.TestFigure.test_negative_length) ... ok
+test_rectangle_angles (test.TestFigure.test_rectangle_angles) ... ok
+test_square_angles (test.TestFigure.test_square_angles) ... ok
+test_triangle_angles (test.TestFigure.test_triangle_angles) ... ok
+test_unknown_figure (test.TestFigure.test_unknown_figure) ... ok
+test_zero_length (test.TestFigure.test_zero_length) ... ok
+[tearDownClass] кінець тестів Figure
+test_count_symbols (test.TestFunctions.test_count_symbols) ... ok
+test_divide (test.TestFunctions.test_divide) ... ok
+test_divide_by_zero (test.TestFunctions.test_divide_by_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.003s
+
+OK
