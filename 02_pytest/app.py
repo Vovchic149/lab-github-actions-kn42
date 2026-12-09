@@ -1,0 +1,27 @@
+"""Робота 07.2 — тестування з бібліотекою pytest."""
+
+
+class Figure:
+    FIGURES = ["квадрат", "прямокутник", "трикутник"]
+
+    def __init__(self, figure_type: str, length: int) -> None:
+        assert length > 0, "Довжина має бути більшою за 0!"
+        assert figure_type in self.FIGURES, "Невідомий тип фігури"
+        self.type = figure_type
+        self.length = length
+
+    @property
+    def get_figure_length(self) -> int:
+        return self.length
+
+    @property
+    def perimeter(self) -> int:
+        """Периметр правильної фігури (прямокутник — зі сторонами length і 2*length)."""
+        if self.type == "квадрат":
+            return 4 * self.length
+        if self.type == "прямокутник":
+            return 2 * (self.length + 2 * self.length)
+        return 3 * self.length
+
+    def describe(self) -> None:
+        print(f"{self.type}, довжина {self.length}")

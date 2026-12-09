@@ -1,0 +1,12 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- python
+cachedir: .pytest_cache
+rootdir: .../02_pytest
+configfile: pytest.ini
+plugins: platformdirs-4.13.5, anyio-4.15.1
+collecting ... collected 23 items / 21 deselected / 2 selected
+
+test_app.py::test_unit_square_length PASSED                              [ 50%]
+test_app.py::test_unit_triangle_perimeter PASSED                         [100%]
+
+======================= 2 passed, 21 deselected in 0.01s =======================

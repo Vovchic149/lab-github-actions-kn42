@@ -1,0 +1,33 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- python
+cachedir: .pytest_cache
+rootdir: .../02_pytest
+configfile: pytest.ini
+plugins: platformdirs-4.13.5, anyio-4.15.1
+collecting ... collected 23 items
+
+test_app.py::test_triangle_type PASSED                                   [  4%]
+test_app.py::test_allowed_figure[квадрат] PASSED                         [  8%]
+test_app.py::test_allowed_figure[прямокутник] PASSED                     [ 13%]
+test_app.py::test_allowed_figure[трикутник] PASSED                       [ 17%]
+test_app.py::test_square_length PASSED                                   [ 21%]
+test_app.py::test_square_type_and_perimeter PASSED                       [ 26%]
+test_app.py::test_perimeter[квадрат-2-8] PASSED                          [ 30%]
+test_app.py::test_perimeter[прямокутник-2-12] PASSED                     [ 34%]
+test_app.py::test_perimeter[трикутник-2-6] PASSED                        [ 39%]
+test_app.py::test_invalid_figure[коло] PASSED                            [ 43%]
+test_app.py::test_invalid_figure[ромб] PASSED                            [ 47%]
+test_app.py::test_invalid_figure[] PASSED                                [ 52%]
+test_app.py::test_invalid_figure[Квадрат] PASSED                         [ 56%]
+test_app.py::test_invalid_figure[square] PASSED                          [ 60%]
+test_app.py::test_invalid_length[0] PASSED                               [ 65%]
+test_app.py::test_invalid_length[-1] PASSED                              [ 69%]
+test_app.py::test_invalid_length[-100] PASSED                            [ 73%]
+test_app.py::test_unit_square_length PASSED                              [ 78%]
+test_app.py::test_unit_triangle_perimeter PASSED                         [ 82%]
+test_app.py::test_module_fixture_count PASSED                            [ 86%]
+test_app.py::test_module_fixture_content PASSED                          [ 91%]
+test_app.py::test_text_file PASSED                                       [ 95%]
+test_app.py::test_describe_output PASSED                                 [100%]
+
+============================== 23 passed in 0.04s ==============================
