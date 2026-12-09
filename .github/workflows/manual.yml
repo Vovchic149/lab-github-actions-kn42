@@ -1,0 +1,63 @@
+name: Manual workflow
+
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "Кого привітати"
+        required: true
+        default: "Executer"
+        type: string
+      run_tests:
+        description: "Запустити тести?"
+        required: false
+        default: true
+        type: boolean
+
+  schedule:
+    - cron: '0 14 * * 3'
+
+jobs:
+  greet:
+    name: Greeting
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show trigger
+        run: echo "Workflow запущено подією ${{ github.event_name }}"
+
+      - name: Send greeting
+        if: github.event.inputs.name != 'Executer' && github.event_name == 'workflow_dispatch'
+        run: echo "Hello ${{ github.event.inputs.name }}"
+
+      - name: Scheduled run
+        if: github.event_name == 'schedule'
+        run: echo "Це запуск за розкладом (cron)"
+
+  run-program:
+    name: Run lab program
+    runs-on: ubuntu-latest
+    needs: greet
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run lab.py with input
+        run: python ./08_github_actions/lab.py "${{ github.event.inputs.name || 'Schedule' }}"
+
+  tests:
+    name: Run tests (optional)
+    runs-on: ubuntu-latest
+    needs: greet
+    if: github.event_name == 'schedule' || github.event.inputs.run_tests == 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r 04_integration_testing/requirements.txt
+      - name: Test with pytest
+        run: |
+          cd 04_integration_testing
+          pytest -v
