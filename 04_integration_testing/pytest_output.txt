@@ -1,0 +1,24 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- python
+cachedir: .pytest_cache
+rootdir: .../04_integration_testing
+plugins: platformdirs-4.13.5, anyio-4.15.1
+collecting ... collected 15 items
+
+test_app.py::test_create_task PASSED                                     [  6%]
+test_app.py::test_get_tasks PASSED                                       [ 13%]
+test_app.py::test_get_tasks_empty PASSED                                 [ 20%]
+test_app.py::test_create_task_requires_title PASSED                      [ 26%]
+test_app.py::test_create_task_invalid_payloads[payload0] PASSED          [ 33%]
+test_app.py::test_create_task_invalid_payloads[payload1] PASSED          [ 40%]
+test_app.py::test_create_task_invalid_payloads[None] PASSED              [ 46%]
+test_app.py::test_init_db_creates_table PASSED                           [ 53%]
+test_app.py::test_two_tasks_order_in_db PASSED                           [ 60%]
+test_app.py::test_export_empty_list PASSED                               [ 66%]
+test_app.py::test_read_corrupted_json PASSED                             [ 73%]
+test_app.py::test_read_json_not_a_list PASSED                            [ 80%]
+test_app.py::test_corrupted_json_is_overwritten_by_new_task PASSED       [ 86%]
+test_app.py::test_delete_task PASSED                                     [ 93%]
+test_app.py::test_delete_missing_task PASSED                             [100%]
+
+============================== 15 passed in 0.16s ==============================
